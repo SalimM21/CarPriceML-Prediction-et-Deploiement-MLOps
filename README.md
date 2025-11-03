@@ -10,43 +10,48 @@ Elle couvre l’ensemble du cycle de vie machine learning : de la collecte de do
 
 ```mermaid
 flowchart TB
-    subgraph DATA["📊 Données"]
-        A1["CSV brut (data/raw)"]
-        A2["Nettoyage & prétraitement (pipeline/preprocessing.py)"]
-        A3["Données transformées (data/processed)"]
-    end
+    %% ========================
+    %% Vue logique du projet CarPriceML
+    %% ========================
 
-    subgraph MODEL["🧠 Modèle ML"]
-        B1["RandomForestRegressor"]
-        B2["Évaluation (RMSE, MAE, R²)"]
-        B3["Sauvegarde modèle (models/rf_model.joblib)"]
-    end
+    %% --- Sources de données ---
+    DATA["📊 Sources de données"]
+    RAW["CSV brut / API / Base de données"]
+    DATA --> RAW
 
-    subgraph API["⚙️ API FastAPI"]
-        C1["main.py (FastAPI app)"]
-        C2["/predict endpoint"]
-        C3["/health endpoint"]
-    end
+    %% --- Prétraitement et pipeline ---
+    PIPELINE["🔄 Pipeline de prétraitement"]
+    RAW --> PIPELINE
+    PIPELINE --> TRANSFORMED["Données transformées (features)"]
 
-    subgraph FRONTEND["💻 Interface Streamlit"]
-        D1["streamlit_app.py"]
-        D2["Formulaire utilisateur"]
-        D3["Affichage du prix prédit"]
-    end
+    %% --- Modélisation ML ---
+    MODEL["🧠 Modèle ML"]
+    TRANSFORMED --> MODEL
+    MODEL --> EVAL["Évaluation (RMSE, MAE, R²)"]
+    MODEL --> SAVED["Modèle sauvegardé (rf_model.joblib)"]
 
-    subgraph DEPLOY["🐳 Docker Compose"]
-        E1["Dockerfile.backend"]
-        E2["Dockerfile.frontend"]
-        E3["docker-compose.yml"]
-    end
+    %% --- API de prédiction ---
+    API["⚙️ API FastAPI"]
+    SAVED --> API
+    API --> PRED["Endpoint /predict"]
+    API --> HEALTH["Endpoint /health"]
 
-    A1 --> A2 --> A3 --> B1 --> B2 --> B3
-    B3 --> C2
-    C2 --> D3
-    D1 --> C2
-    C1 -->|API_URL| D1
-    E1 --> C1
-    E2 --> D1
+    %% --- Frontend / Interface utilisateur ---
+    FRONTEND["💻 Interface Streamlit"]
+    PRED --> FRONTEND
+    FRONTEND --> FORM["Formulaire utilisateur"]
+    FRONTEND --> DISPLAY["Affichage prix prédit"]
+
+    %% --- Déploiement ---
+    DEPLOY["🐳 Docker Compose"]
+    DEPLOY --> API
+    DEPLOY --> FRONTEND
+
+    %% --- Monitoring & Observabilité (optionnel) ---
+    MONITOR["📊 Monitoring & Observabilité"]
+    API --> MONITOR
+    FRONTEND --> MONITOR
+
 
 ```
 
