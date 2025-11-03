@@ -1,0 +1,8 @@
+
+# Virtual environment created at: /mnt/data/CarPriceML/.venv
+# To activate locally (Linux/Mac):
+#   source /mnt/data/CarPriceML/.venv/bin/activate
+# (Windows PowerShell):
+#   /mnt/data/CarPriceML/.venv\Scripts\Activate.ps1
+# After activation, install requirements:
+#   pip install -r requirements.txt
