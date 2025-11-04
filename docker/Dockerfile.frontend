@@ -1,7 +1,26 @@
+# docker/Dockerfile.frontend
 
+# ===============================
+# Étape 1 : image de base
+# ===============================
 FROM python:3.11-slim
-WORKDIR /app
-COPY . /app
-RUN pip install --no-cache-dir -r requirements.txt
+
+# Définir le répertoire de travail
+WORKDIR /frontend
+
+# Copier le fichier requirements
+COPY requirements.txt .
+
+# Installer les dépendances
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt \
+    && pip install streamlit requests
+
+# Copier le code frontend
+COPY frontend/ ./frontend
+
+# Exposer le port Streamlit
 EXPOSE 8501
+
+# Commande pour lancer l'application Streamlit
 CMD ["streamlit", "run", "frontend/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
