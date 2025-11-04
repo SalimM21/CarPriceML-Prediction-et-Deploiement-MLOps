@@ -1,14 +1,43 @@
 
-from fastapi import APIRouter, HTTPException
-from app.services.schema import CarFeatures
-from app.services.model_service import predict_price
+"""
+Endpoint /predict pour CarPriceML
+- Reçoit les caractéristiques d'une voiture via POST
+- Renvoie le prix estimé par le modèle ML
+"""
 
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
+from app.services.model_service import ModelService
+
+# Initialisation du router
 router = APIRouter()
 
-@router.post('/predict')
-def predict(features: CarFeatures):
+# Modèle Pydantic pour la validation de la requête
+class CarFeatures(BaseModel):
+    brand: str
+    model: str
+    year: int
+    mileage: float
+    engine_power: float
+    fuel_type: str
+    transmission: str
+
+# Initialisation du service de modèle
+model_service = ModelService()
+
+@router.post("/")
+def predict_price(features: CarFeatures):
+    """
+    Endpoint POST pour prédire le prix d'une voiture
+    """
     try:
-        price = predict_price(features)
-        return {'predicted_price': price}
+        # Conversion de l'objet Pydantic en dictionnaire
+        input_data = features.dict()
+        
+        # Prédiction
+        predicted_price = model_service.predict(input_data)
+        
+        return {"predicted_price": round(predicted_price, 2)}
+    
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=f"Erreur lors de la prédiction : {str(e)}")
