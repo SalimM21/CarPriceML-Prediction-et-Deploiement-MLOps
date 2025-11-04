@@ -1,8 +1,38 @@
-fastapi
-uvicorn[standard]
-scikit-learn
-pandas
-joblib
-streamlit
-requests
-pytest
+# ==============================
+# Gestion des données et ML
+# ==============================
+pandas==2.1.1
+numpy==1.27.5
+scikit-learn==1.3.1
+joblib==1.3.2
+
+# ==============================
+# API FastAPI
+# ==============================
+fastapi==0.111.1
+uvicorn[standard]==0.23.2
+pydantic==2.6.2
+
+# ==============================
+# Frontend Streamlit
+# ==============================
+streamlit==1.26.0
+requests==2.31.1
+
+# ==============================
+# Visualisation et exploratoire
+# ==============================
+matplotlib==3.8.0
+seaborn==0.12.3
+
+# ==============================
+# Tests
+# ==============================
+pytest==8.2.2
+pytest-cov==4.1.0
+
+# ==============================
+# Monitoring / Bonus
+# ==============================
+prometheus-client==0.17.0
+grafanalib==0.5.1
