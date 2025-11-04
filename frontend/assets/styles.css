@@ -1,1 +1,52 @@
 /* custom styles */
+
+/* Style global */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #e0f7fa, #e8f5e9);
+    color: #333;
+}
+
+/* Titre principal */
+h1 {
+    color: #00695c;
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 1em;
+}
+
+/* Sidebar */
+.sidebar .sidebar-content {
+    background-color: #b2dfdb;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Boutons */
+.stButton>button {
+    background: linear-gradient(to right, #00bfa5, #1de9b6);
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 0.5em 1em;
+    transition: 0.3s;
+}
+
+.stButton>button:hover {
+    background: linear-gradient(to right, #1de9b6, #00bfa5);
+    cursor: pointer;
+}
+
+/* Success / Error messages */
+.stSuccess, .stError {
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: bold;
+}
+
+/* Inputs */
+.stTextInput>div>div>input, .stNumberInput>div>div>input, .stSelectbox>div>div>div {
+    border-radius: 5px;
+    padding: 5px;
+    border: 1px solid #ccc;
+}
