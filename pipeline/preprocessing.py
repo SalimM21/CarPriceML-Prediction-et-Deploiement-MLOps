@@ -1,4 +1,3 @@
-# pipeline/preprocessing.py
 
 """
 Prétraitement des données pour CarPriceML
