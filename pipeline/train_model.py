@@ -14,7 +14,8 @@ from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 from sklearn.pipeline import Pipeline
 from preprocessing import load_data, clean_data, preprocess_and_split, save_preprocessor
 
-def train_and_save_model(data_path='data/raw/cars_dataset.csv', model_path='models/rf_model.joblib', metadata_path='models/model_metadata.json'):
+def train_and_save_model(data_path='data/raw/cars_dataset.csv'
+                         , model_path='models/rf_model.joblib', metadata_path='models/model_metadata.json'):
     # 1️⃣ Chargement et nettoyage des données
     df = load_data(data_path)
     df_clean = clean_data(df)

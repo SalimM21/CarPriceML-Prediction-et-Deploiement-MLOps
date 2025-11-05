@@ -2,11 +2,12 @@
 Point d'entrée FastAPI pour CarPriceML
 - Lancement de l'application API
 - Routes : /predict et /health
-- Intégration avec modèle sauvegardé et validation des requêtes
+- Redirection de / vers /docs
 """
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from app.routes import predict, health
 
 # Création de l'application FastAPI
@@ -16,14 +17,19 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Configuration CORS pour communication avec le frontend
+# Configuration CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Pour dev local, en prod préciser le domaine frontend
+    allow_origins=["*"],  # Pour dev local, en prod mettre le domaine frontend
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Redirection racine vers /docs
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
 
 # Inclusion des routes
 app.include_router(predict.router, prefix="/predict", tags=["Prediction"])

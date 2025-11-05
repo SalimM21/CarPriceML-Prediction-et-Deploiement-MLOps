@@ -1,5 +1,26 @@
 {
-  "model_name": "RandomForestRegressor",
-  "version": "0.1",
-  "created_by": "CarPriceML generator"
+    "model": "RandomForestRegressor",
+    "n_estimators": 100,
+    "features_numeric": [
+        "year",
+        "km_driven",
+        "mileage_mpg",
+        "engine_cc",
+        "max_power_bhp",
+        "torque_nm",
+        "seats"
+    ],
+    "features_categorical": [
+        "name",
+        "company",
+        "model",
+        "edition",
+        "owner",
+        "fuel",
+        "seller_type",
+        "transmission"
+    ],
+    "rmse": 143709.7315081475,
+    "mae": 71375.56187060209,
+    "r2": 0.9107773984710743
 }
