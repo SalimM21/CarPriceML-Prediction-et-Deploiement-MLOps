@@ -1,37 +1,43 @@
-
 """
-Tests unitaires pour l'endpoint /health
-- Vérifie que le serveur et le modèle sont opérationnels
+Endpoint /health pour CarPriceML
+- Vérifie le bon fonctionnement du serveur et du modèle
 """
 
-import pytest
-from fastapi.testclient import TestClient
-from app.main import app
+from fastapi import APIRouter
+from app.services.model_service import ModelService
 
-# Création du client de test
-client = TestClient(app)
+# Initialisation du router
+router = APIRouter()
 
-def test_health_status_code():
-    """
-    Vérifie que l'endpoint /health renvoie le code 200
-    """
-    response = client.get("/health/")
-    assert response.status_code == 200
+# Initialisation du service de modèle
+model_service = ModelService()
 
-def test_health_response_content():
+@router.get("/")
+def health_check():
     """
-    Vérifie que la réponse contient la clé 'status' et qu'elle vaut 'healthy'
+    Endpoint GET pour vérifier que le serveur et le modèle sont opérationnels
     """
-    response = client.get("/health/")
-    data = response.json()
-    assert "status" in data
-    assert data["status"] == "healthy"
-
-def test_health_model_loaded():
-    """
-    Vérifie que le modèle est chargé correctement
-    """
-    response = client.get("/health/")
-    data = response.json()
-    assert "model" in data
-    assert data["model"] == "loaded successfully"
+    try:
+        # Création d'un dummy_input avec toutes les colonnes du pipeline
+        dummy_input = {
+            "name": "Maruti Swift Dzire VDI",
+            "company": "Maruti",
+            "model": "Swift Dzire",
+            "edition": "VDI",
+            "owner": "First Owner",
+            "fuel": "Diesel",
+            "seller_type": "Individual",
+            "transmission": "Manuelle",
+            "year": 2018,
+            "km_driven": 30000,
+            "mileage_mpg": 23.5,
+            "engine_cc": 1248,
+            "max_power_bhp": 74,
+            "torque_nm": 190,
+            "seats": 5
+        }
+        # Vérification : faire une prédiction
+        _ = model_service.predict(dummy_input)
+        return {"status": "healthy", "model": "loaded successfully"}
+    except Exception as e:
+        return {"status": "unhealthy", "error": str(e)}

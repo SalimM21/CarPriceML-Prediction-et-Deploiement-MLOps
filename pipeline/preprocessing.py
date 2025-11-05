@@ -1,4 +1,3 @@
-
 """
 Prétraitement des données pour CarPriceML
 - Nettoyage des valeurs manquantes
@@ -26,8 +25,8 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     df = df.drop_duplicates()
     
     # Suppression des lignes avec target manquante
-    if 'price' in df.columns:
-        df = df.dropna(subset=['price'])
+    if 'selling_price' in df.columns:
+        df = df.dropna(subset=['selling_price'])
     
     # Remplissage des valeurs numériques manquantes par la médiane
     num_cols = df.select_dtypes(include=['int64', 'float64']).columns
@@ -44,8 +43,8 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
 def create_preprocessing_pipeline(df: pd.DataFrame) -> ColumnTransformer:
     """Crée un pipeline de transformation pour le ML"""
     numeric_features = df.select_dtypes(include=['int64','float64']).columns.tolist()
-    if 'price' in numeric_features:
-        numeric_features.remove('price')  # Retirer la target
+    if 'selling_price' in numeric_features:
+        numeric_features.remove('selling_price')  # Retirer la target
     
     categorical_features = df.select_dtypes(include=['object']).columns.tolist()
     
@@ -58,7 +57,7 @@ def create_preprocessing_pipeline(df: pd.DataFrame) -> ColumnTransformer:
     
     return preprocessor, numeric_features, categorical_features
 
-def preprocess_and_split(df: pd.DataFrame, target: str = 'price', test_size: float = 0.3, random_state: int = 42):
+def preprocess_and_split(df: pd.DataFrame, target: str = 'selling_price', test_size: float = 0.3, random_state: int = 42):
     """Pipeline complet de prétraitement + split train/test"""
     X = df.drop(columns=[target])
     y = df[target]
@@ -80,7 +79,7 @@ def load_preprocessor(filepath: str = 'models/preprocessor.joblib'):
 
 if __name__ == "__main__":
     # Exemple d'utilisation
-    df = load_data('data/raw/cars_dataset.csv')
+    df = load_data('CarPriceML-Prediction-et-Deploiement-MLOps/data/raw/cars_dataset.csv')
     df_clean = clean_data(df)
     X_train, X_test, y_train, y_test, preprocessor, num_features, cat_features = preprocess_and_split(df_clean)
     save_preprocessor(preprocessor)

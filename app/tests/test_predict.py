@@ -1,4 +1,3 @@
-
 """
 Tests unitaires pour l'endpoint /predict
 - Vérifie la validité des prédictions
@@ -14,13 +13,21 @@ client = TestClient(app)
 
 # Exemple de données valides pour le test
 valid_car_features = {
-    "brand": "Toyota",
-    "model": "Corolla",
-    "year": 2020,
-    "mileage": 15000,
-    "engine_power": 120,
-    "fuel_type": "Essence",
-    "transmission": "Manuelle"
+    "name": "Maruti Swift Dzire VDI",
+    "company": "Maruti",
+    "model": "Swift Dzire",
+    "edition": "VDI",
+    "owner": "First Owner",
+    "fuel": "Diesel",
+    "seller_type": "Individual",
+    "transmission": "Manual",
+    "year": 2018,
+    "km_driven": 30000,
+    "mileage_mpg": 23.5,
+    "engine_cc": 1248,
+    "max_power_bhp": 74,
+    "torque_nm": 190,
+    "seats": 5
 }
 
 def test_predict_status_code():
@@ -44,7 +51,7 @@ def test_predict_invalid_input():
     Vérifie que l'endpoint renvoie une erreur pour des données invalides
     """
     invalid_features = valid_car_features.copy()
-    invalid_features.pop("brand")  # Suppression d'une feature obligatoire
+    invalid_features.pop("year")  # Suppression d'une feature obligatoire
 
     response = client.post("/predict/", json=invalid_features)
     assert response.status_code == 422  # Erreur de validation Pydantic

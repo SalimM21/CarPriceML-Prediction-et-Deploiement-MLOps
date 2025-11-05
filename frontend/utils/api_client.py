@@ -1,30 +1,31 @@
-
-"""
-Client pour communiquer avec l'API FastAPI depuis Streamlit
-- Envoi des données de la voiture
-- Récupération du prix estimé
-"""
-
-import os
 import requests
-from app.core.config import API_HOST, API_PORT
 
-# Construction de l'URL de l'API
-API_URL = os.getenv("API_URL", f"http://{API_HOST}:{API_PORT}/predict/")
+API_URL = "http://127.0.0.1:8000/predict/"
 
 def get_prediction(car_data: dict) -> float:
     """
-    Envoie les caractéristiques d'une voiture à l'API FastAPI
-    et récupère le prix estimé
-    :param car_data: dict avec les features de la voiture
-    :return: float, prix estimé
+    Envoie les données de la voiture à l'API FastAPI et retourne le prix estimé.
     """
-    try:
-        response = requests.post(API_URL, json=car_data)
-        response.raise_for_status()  # Lève une exception si status_code != 200
-        data = response.json()
-        return data["predicted_price"]
-    except requests.exceptions.RequestException as e:
-        raise RuntimeError(f"Erreur lors de la requête API : {str(e)}")
-    except KeyError:
-        raise RuntimeError("La réponse de l'API est invalide ou ne contient pas 'predicted_price'")
+    # Construire le payload compatible avec CarFeatures
+    payload = {
+        "name": f"{car_data.get('brand', '')} {car_data.get('model', '')}".strip(),
+        "company": car_data.get("brand", "Unknown"),
+        "model": car_data.get("model", "Unknown"),
+        "edition": "Standard",
+        "owner": "First Owner",
+        "fuel": car_data.get("fuel_type", "Essence"),
+        "seller_type": "Individual",
+        "transmission": car_data.get("transmission", "Manuelle"),
+        "year": car_data.get("year", 2020),
+        "km_driven": car_data.get("mileage", 0),
+        "mileage_mpg": float(car_data.get("mileage", 0)),
+        "engine_cc": 1000,
+        "max_power_bhp": car_data.get("engine_power", 70),
+        "torque_nm": 100,
+        "seats": 5
+    }
+
+    response = requests.post(API_URL, json=payload)
+    response.raise_for_status()  # déclenche une exception si code != 200
+    data = response.json()
+    return data["predicted_price"]

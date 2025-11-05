@@ -86,3 +86,5 @@ test:
 
 docker-up:
 	docker compose -f docker/docker-compose.yml up --build
+
+run: run-api run-frontend
