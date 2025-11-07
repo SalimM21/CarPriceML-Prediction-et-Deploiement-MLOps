@@ -1,12 +1,13 @@
+import os
 import requests
 
-API_URL = "http://127.0.0.1:8000/predict/"
+# URL du backend dans Docker Compose
+API_URL = os.getenv("API_URL", "http://backend:8000")  # 'backend' = nom du service dans docker-compose
 
 def get_prediction(car_data: dict) -> float:
     """
     Envoie les données de la voiture à l'API FastAPI et retourne le prix estimé.
     """
-    # Construire le payload compatible avec CarFeatures
     payload = {
         "name": f"{car_data.get('brand', '')} {car_data.get('model', '')}".strip(),
         "company": car_data.get("brand", "Unknown"),
@@ -25,7 +26,7 @@ def get_prediction(car_data: dict) -> float:
         "seats": 5
     }
 
-    response = requests.post(API_URL, json=payload)
+    response = requests.post(f"{API_URL}/predict/", json=payload)
     response.raise_for_status()  # déclenche une exception si code != 200
     data = response.json()
     return data["predicted_price"]

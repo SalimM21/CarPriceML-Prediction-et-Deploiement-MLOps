@@ -124,3 +124,5 @@
 2025-11-05 12:46:14 | INFO | CarPriceML | Modèle chargé depuis ./models/rf_model.joblib
 2025-11-05 12:46:31 | ERROR | CarPriceML | Erreur lors de la prédiction: columns are missing: {'edition', 'company', 'seats', 'torque_nm', 'mileage_mpg', 'seller_type', 'name', 'fuel', 'max_power_bhp', 'owner', 'engine_cc', 'km_driven'}
 2025-11-05 12:47:32 | ERROR | CarPriceML | Erreur lors de la prédiction: columns are missing: {'edition', 'company', 'seats', 'torque_nm', 'mileage_mpg', 'seller_type', 'name', 'fuel', 'max_power_bhp', 'owner', 'engine_cc', 'km_driven'}
+2025-11-05 12:50:16 | INFO | CarPriceML | Modèle chargé depuis ./models/rf_model.joblib
+2025-11-05 12:50:16 | INFO | CarPriceML | Modèle chargé depuis ./models/rf_model.joblib
